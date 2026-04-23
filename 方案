@@ -49,3 +49,13 @@ I'm currently focused on integrating a sophisticated LLM agent to perform asynch
 **全天候容灾容错与实盘状态（State）强一致性对齐：**
 针对异步大模型 API 调用中必然产生的网络抖动与超时（Timeout），设计了降级熔断逻辑（API断联时无缝回退至纯量价防守模式）。在此基础上，实现从历史回测向实盘环境的热部署。底层配备仓位级高频心跳监听机制（on_openPositionfeed），对网关拒单、断网重连、人工干预等极端边角案例（Corner Cases）具备强自恢复能力与幂等性保障，建立坚不可摧的资金安全防线。
       
+方案二:
+项目名称： 基于时序切片与 LLM 语义增强的 XAUUSD 多因子量化系统 (AlgoGene)
+核心技术栈： 信号/执行解耦 (Signal-Execution Decoupling), 生成式语义特征提取 (Generative Semantic Extraction), 异构数据融合 (Heterogeneous Data Fusion), 被动式状态机 (Passive State Machine), 跨周期降级调度 (Cross-frequency Scheduling), 动态滑点控制 (Slippage Control)
+
+项目描述与架构亮点：
+
+云原生架构下的信号与执行深度解耦： 针对 AlgoGene 云沙盒的运行生命周期限制，摒弃传统易导致阻塞的死循环，自主设计基于原生回调的“时间切片调度引擎”。实现 H1 频段慢思考（Alpha 宏观推断）与 M1 频段快执行（微观订单状态流转）的完全剥离，对标机构级架构的同时，极大降低了云端 CPU 溢出风险。
+异构多因子阵列与非结构化语义旁路注入 (Heterogeneous Alpha Engine)： 深度捕捉外汇黄金的日内动量，结合自适应 ATR 阈值跟踪波动率偏度。在因子阵列中创新引入基于 Transformer 架构的预训练语义引擎，运用 Few-shot 提示学习 (Prompt Learning) 对非农、美联储决议等非结构化宏观文本进行实时语境推断，并降维映射为连续的情绪因子向量 (Sentiment Vector)。 针对外部推断节点极易引发的网络延迟问题，设计了低频旁路预读取机制，将语义参数异步注入交易内存。有效剔除因宏观数据瞬时发布带来的假突破 (Fakeout) 噪音，显著提升 OOS 样本外夏普比率。
+降维拆单算法与并发状态锁定 (Algorithmic Execution & OMS)： 突破云平台固定数据周期的限制，当 H1 触发换仓时，底层自动降级至 M1 颗粒度执行类 TWAP 拆单。实施非阻塞式订单并发锁 (Pending Action Locks)，极大地规避了云沙盒粗暴下发市价单导致的流动性穿透与滑点撕裂。
+被动事件驱动与实盘强一致性对齐： 将复杂的核对系统革新为基于 on_order/on_trade 回调链条的“被动式状态机”。部署分钟级影子账本心跳核对机制，时刻锚定本地变量与券商底层真实敞口。针对外部语义 API 超时断联/限流 (Rate Limit)、网关拒单等极小概率边角案例 (Corner Cases)，具备自动熔断降级（平滑回退至纯量价防守模式）及幂等性 (Idempotency) 恢复能力，实现从回测到实盘的坚实热部署。
